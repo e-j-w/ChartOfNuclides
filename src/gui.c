@@ -73,18 +73,18 @@ SDL_FColor getHalfLifeCol(const double halflifeSeconds, const uint8_t valueType,
     }else{
       col.r = 0.0f; col.g = 0.0f; col.b = 0.0f;
     }
-  }else if(halflifeSeconds > 1.0E15){
+  }else if(halflifeSeconds > 1.0E20){
     if(darkTheme){
-      col.r = 1.0f; col.g = 0.90f; col.b = 0.875f;
+      col.r = 1.0f; col.g = 0.97f; col.b = 0.97f;
     }else{
       col.r = 0.0f; col.g = 0.05f; col.b = 0.25f;
     }
   }else if(halflifeSeconds > 5.0E7){
-    float colChangeFactor = (float)(SDL_log10(halflifeSeconds - 5.0E7)/SDL_log10(1.0E15 - 5.0E7)); //value from 0 to 1
+    float colChangeFactor = (float)(SDL_log10(halflifeSeconds - 5.0E7)/SDL_log10(1.0E20 - 5.0E7)); //value from 0 to 1
     if(darkTheme){
-      col.r = 0.95f + 0.05f*colChangeFactor; col.g = 0.65f + 0.25f*colChangeFactor; col.b = 0.750f + 0.125f*colChangeFactor;
+      col.r = 0.95f + 0.05f*colChangeFactor; col.g = 0.65f + 0.32f*colChangeFactor; col.b = 0.75f + 0.22f*colChangeFactor;
     }else{
-      col.r = 0.1f; col.g = 0.15f - 0.10f*colChangeFactor; col.b = 0.5f - 0.25f*colChangeFactor;
+      col.r = 0.1f - 0.1f*colChangeFactor; col.g = 0.15f - 0.10f*colChangeFactor; col.b = 0.5f - 0.25f*colChangeFactor;
     }
   }else if(halflifeSeconds > 3.0E5){
     float colChangeFactor = (float)(SDL_log10(halflifeSeconds - 3.0E5)/SDL_log10(5.0E7 - 3.0E5)); //value from 0 to 1
