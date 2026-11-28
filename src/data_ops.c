@@ -2217,7 +2217,11 @@ void getLvlEnergyStr(char strOut[32], const ndata *restrict nd, const uint32_t l
 	}else if(eValueType == VALUETYPE_PLUSX){
 		uint8_t variable = (uint8_t)((nd->levels[lvlInd].energy.format >> 9U) & 127U);
 		if(eExponent == 0){
-			SDL_snprintf(strOut,32,"%.*f+%c",ePrecision,(double)(nd->levels[lvlInd].energy.val),variable);
+			if(nd->levels[lvlInd].energy.val == 0.0f){
+				SDL_snprintf(strOut,32,"%c",variable);
+			}else{
+				SDL_snprintf(strOut,32,"%.*f+%c",ePrecision,(double)(nd->levels[lvlInd].energy.val),variable);
+			}
 		}else{
 			SDL_snprintf(strOut,32,"%.*fE%i+%c",ePrecision,(double)(nd->levels[lvlInd].energy.val),nd->levels[lvlInd].energy.exponent,variable);
 		}
@@ -2625,7 +2629,10 @@ void getSpinParStr(char strOut[32], const ndata *restrict nd, const uint32_t lvl
 				}
 			}
 			if(i!=nd->levels[lvlInd].numSpinParVals-1){
-				if(nextTentative == TENTATIVESP_RANGE){
+				if(spinIsVar){
+					//variable spin, next spin-party value is the approximate spin value
+					SDL_strlcat(strOut," ",32);
+				}else if(nextTentative == TENTATIVESP_RANGE){
 					//next spin parity value specifies a range
 					SDL_strlcat(strOut,"",32);
 				}else{
