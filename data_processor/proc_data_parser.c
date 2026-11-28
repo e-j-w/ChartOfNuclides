@@ -2275,7 +2275,7 @@ void cleanCommentStr(char *comBuff){
 			modssBuff = findReplaceAllUTF8("g","ᵍ",ssReplace);
 			SDL_strlcpy(ssReplace,modssBuff,CCS_MAXBUFSIZE*4);
 			SDL_free(modssBuff);
-			modssBuff = findReplaceAllUTF8(",","̓",ssReplace);
+			modssBuff = findReplaceAllUTF8(",","'",ssReplace);
 			SDL_strlcpy(ssReplace,modssBuff,CCS_MAXBUFSIZE*4);
 			SDL_free(modssBuff);
 			modComBuff = findReplaceAllUTF8(ssBuff,ssReplace,comBuff);
