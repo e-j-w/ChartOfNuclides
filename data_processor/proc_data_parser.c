@@ -2077,6 +2077,9 @@ void cleanCommentStr(char *comBuff){
 	modComBuff = findReplaceAllUTF8("|D","Δ",comBuff);
 	SDL_strlcpy(comBuff,modComBuff,ENSDF_LINE_SIZE-10);
 	SDL_free(modComBuff);
+	modComBuff = findReplaceAllUTF8("|S","Σ",comBuff);
+	SDL_strlcpy(comBuff,modComBuff,ENSDF_LINE_SIZE-10);
+	SDL_free(modComBuff);
 	modComBuff = findReplaceAllUTF8("|d","δ",comBuff);
 	SDL_strlcpy(comBuff,modComBuff,ENSDF_LINE_SIZE-10);
 	SDL_free(modComBuff);
