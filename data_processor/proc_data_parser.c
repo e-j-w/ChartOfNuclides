@@ -4859,6 +4859,8 @@ int parseENSDFFile(const char * filePath, ndata * nd){
 								nd->nuclData[nd->numNucl].qalpha.err = 255; //systematic
 							}else if(SDL_strncmp(qaErrBuff,"CA",2)==0){
 								nd->nuclData[nd->numNucl].qalpha.err = 254; //calculated
+							}else if(SDL_strncmp(qaErrBuff,"AP",2)==0){
+								nd->nuclData[nd->numNucl].qalpha.err = 253; //approximate
 							}else if(SDL_strcmp(qaErrBuff,"")!=0){
 								nd->nuclData[nd->numNucl].qalpha.err = (uint8_t)SDL_atoi(qaErrBuff);
 								if(nd->nuclData[nd->numNucl].qalpha.err == 0){
