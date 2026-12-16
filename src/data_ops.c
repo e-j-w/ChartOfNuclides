@@ -1972,6 +1972,9 @@ void getQValStr(char strOut[32], const valWithErr qVal, const uint8_t showErr, c
 			}else if(qVal.err == 254){
 				//calculated
 				SDL_snprintf(strOut,32,"%.*f(calc.)",qPrecision,val);
+			}else if(qVal.err == 253){
+				//approximation
+				SDL_snprintf(strOut,32,"%.*f(approx.)",qPrecision,val);
 			}else{
 				SDL_snprintf(strOut,32,"%.*f(%u)",qPrecision,val,qVal.err);
 			}
@@ -1980,6 +1983,8 @@ void getQValStr(char strOut[32], const valWithErr qVal, const uint8_t showErr, c
 				SDL_snprintf(strOut,32,"%.*f(sys.)E%i",qPrecision,val,qVal.exponent);
 			}else if(qVal.err == 254){
 				SDL_snprintf(strOut,32,"%.*f(calc.)E%i",qPrecision,val,qVal.exponent);
+			}else if(qVal.err == 253){
+				SDL_snprintf(strOut,32,"%.*f(approx.)E%i",qPrecision,val,qVal.exponent);
 			}else{
 				SDL_snprintf(strOut,32,"%.*f(%u)E%i",qPrecision,val,qVal.err,qVal.exponent);
 			}
@@ -2665,8 +2670,8 @@ void addValsFromDB(const valWithErr *restrict valStruct1, const valWithErr *rest
 
 	uint8_t numSigFigs = (uint8_t)(valStruct1->format & 15U);
 	double err1 = (double)(valStruct1->err);
-	if(valStruct1->err >= 254){
-		//non-standard error due to systematics/calculations
+	if(valStruct1->err >= 253){
+		//non-standard error due to systematics/calculations/approximation
 		err1 = 0.0;
 	}else{
 		if(numSigFigs > 0){
@@ -2679,8 +2684,8 @@ void addValsFromDB(const valWithErr *restrict valStruct1, const valWithErr *rest
 	}
 	numSigFigs = (uint8_t)(valStruct2->format & 15U);
 	double err2 = (double)(valStruct2->err);
-	if(valStruct2->err >= 254){
-		//non-standard error due to systematics/calculations
+	if(valStruct2->err >= 253){
+		//non-standard error due to systematics/calculations/approximation
 		err2 = 0.0;
 	}else{
 		if(numSigFigs > 0){
@@ -2728,10 +2733,10 @@ void addValsFromDB(const valWithErr *restrict valStruct1, const valWithErr *rest
 
 	sum->val = (float)outVal;
 	
-	if(valStruct1->err >= 254){
-		sum->err = valStruct1->err; //propagate errors due to systematics/calculations
-	}else if(valStruct2->err >= 254){
-		sum->err = valStruct2->err; //propagate errors due to systematics/calculations
+	if(valStruct1->err >= 253){
+		sum->err = valStruct1->err; //propagate errors due to systematics/calculations/approximation
+	}else if(valStruct2->err >= 253){
+		sum->err = valStruct2->err; //propagate errors due to systematics/calculations/approximation
 	}else{
 		sum->err = (uint8_t)outErr;
 	}

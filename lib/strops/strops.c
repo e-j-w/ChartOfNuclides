@@ -210,3 +210,14 @@ int32_t strStartsWithValidUTF8OrASCIIChar(const char *c){
   return 0;
 }
 
+void trimLeadingWhiteSpace(char *str){
+  	//two pointers initially at the beginning
+    int i = 0, j = 0;
+    //skip leading spaces
+    while(str[i] == ' '){
+      i++;
+    } 
+    //shift the characters of string to remove leading spaces
+    while( (str[j++] = str[i++]) );
+}
+

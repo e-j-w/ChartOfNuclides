@@ -4619,8 +4619,14 @@ int parseENSDFFile(const char * filePath, ndata * nd){
 								nd->nuclData[nd->numNucl].qbeta.err = 255; //systematic
 							}else if(SDL_strcmp(qbErrBuff,"CA")==0){
 								nd->nuclData[nd->numNucl].qbeta.err = 254; //calculated
-							}else{
+							}else if(SDL_strcmp(qbErrBuff,"AP")==0){
+								nd->nuclData[nd->numNucl].qbeta.err = 253; //approximate
+							}else if(SDL_strcmp(qbErrBuff,"  ")!=0){
 								nd->nuclData[nd->numNucl].qbeta.err = (uint8_t)SDL_atoi(qbErrBuff);
+								if(nd->nuclData[nd->numNucl].qbeta.err == 0){
+									SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,"unexpected Q(beta) string: %s\n",qbErrBuff);
+									SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,"in line: %s\n",line);
+								}
 							}
 							nd->nuclData[nd->numNucl].qbeta.unit = VALUE_UNIT_KEV;
 
@@ -4685,8 +4691,14 @@ int parseENSDFFile(const char * filePath, ndata * nd){
 								nd->nuclData[nd->numNucl].sn.err = 255; //systematic
 							}else if(SDL_strcmp(nsErrBuff,"CA")==0){
 								nd->nuclData[nd->numNucl].sn.err = 254; //calculated
-							}else{
+							}else if(SDL_strcmp(nsErrBuff,"AP")==0){
+								nd->nuclData[nd->numNucl].sn.err = 253; //approximate
+							}else if(SDL_strcmp(nsErrBuff,"  ")!=0){
 								nd->nuclData[nd->numNucl].sn.err = (uint8_t)SDL_atoi(nsErrBuff);
+								if(nd->nuclData[nd->numNucl].sn.err == 0){
+									SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,"unexpected S(n) string: %s\n",nsErrBuff);
+									SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,"in line: %s\n",line);
+								}
 							}
 							nd->nuclData[nd->numNucl].sn.unit = VALUE_UNIT_KEV;
 
@@ -4767,8 +4779,14 @@ int parseENSDFFile(const char * filePath, ndata * nd){
 								nd->nuclData[nd->numNucl].sp.err = 255; //systematic
 							}else if(SDL_strcmp(psErrBuff,"CA")==0){
 								nd->nuclData[nd->numNucl].sp.err = 254; //calculated
-							}else{
+							}else if(SDL_strcmp(psErrBuff,"AP")==0){
+								nd->nuclData[nd->numNucl].sp.err = 253; //approximate
+							}else if(SDL_strcmp(psErrBuff,"  ")!=0){
 								nd->nuclData[nd->numNucl].sp.err = (uint8_t)SDL_atoi(psErrBuff);
+								if(nd->nuclData[nd->numNucl].sp.err == 0){
+									SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,"unexpected S(p) string: %s\n",psErrBuff);
+									SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,"in line: %s\n",line);
+								}
 							}
 							nd->nuclData[nd->numNucl].sp.unit = VALUE_UNIT_KEV;
 
@@ -4831,17 +4849,22 @@ int parseENSDFFile(const char * filePath, ndata * nd){
 									qaBuff[8] = '\0'; //terminate string at end
 								}
 							}
-							char qaErrBuff[9];
-							SDL_memcpy(qaErrBuff, &line[49], 2);
-							qaErrBuff[2] = '\0';
+							char qaErrBuff[6];
+							SDL_memcpy(qaErrBuff, &line[49], 5);
+							qaErrBuff[5] = '\0';
+							trimLeadingWhiteSpace(qaErrBuff);
 							
 							nd->nuclData[nd->numNucl].qalpha.val = (float)SDL_atof(qaBuff);
-							if(SDL_strcmp(qaErrBuff,"SY")==0){
+							if(SDL_strncmp(qaErrBuff,"SY",2)==0){
 								nd->nuclData[nd->numNucl].qalpha.err = 255; //systematic
-							}else if(SDL_strcmp(qaErrBuff,"CA")==0){
+							}else if(SDL_strncmp(qaErrBuff,"CA",2)==0){
 								nd->nuclData[nd->numNucl].qalpha.err = 254; //calculated
-							}else{
+							}else if(SDL_strcmp(qaErrBuff,"")!=0){
 								nd->nuclData[nd->numNucl].qalpha.err = (uint8_t)SDL_atoi(qaErrBuff);
+								if(nd->nuclData[nd->numNucl].qalpha.err == 0){
+									SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,"unexpected Q(alpha) string: %s\n",qaErrBuff);
+									SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,"in line: %s\n",line);
+								}
 							}
 							nd->nuclData[nd->numNucl].qalpha.unit = VALUE_UNIT_KEV;
 

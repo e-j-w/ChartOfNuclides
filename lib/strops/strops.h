@@ -16,5 +16,6 @@ char* findReplaceAllUTF8(const char *findstr, const char *replacestr, const char
 size_t UTF8Strlen(const char *utf8str);
 int32_t charIsAscii(const char c);
 int32_t strStartsWithValidUTF8OrASCIIChar(const char *c);
+void trimLeadingWhiteSpace(char *str);
 
 #endif
